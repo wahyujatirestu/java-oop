@@ -1,17 +1,16 @@
-import com.mandiri.oop.Car;
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import com.mandiri.oop.Block;
+import com.mandiri.oop.Rectangle;
+
 public class Main {
     public static void main(String[] args) {
-        Car ayla = new Car( "Ayla", "Yellow", false );
-        System.out.println(ayla.print());
-        ayla.engineStart();
+        Rectangle rectangle = new Rectangle(8.0, 4.0);
+        System.out.println(rectangle);
+        System.out.println(rectangle.getArea());
+        System.out.println(rectangle.getRound());
 
-        ayla.setName("Hyundai");
-        System.out.println(ayla.getName());
-
-        Car pajero = new Car();
-
-        System.out.println(pajero.print());
+        Block block = new Block(8.0, 4.0, 2.0);
+        System.out.println(block.getArea());
+        System.out.println(block.getRound());
+        System.out.println(block.getVolume());
     }
 }
