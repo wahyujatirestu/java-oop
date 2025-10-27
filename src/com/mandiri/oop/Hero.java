@@ -1,6 +1,6 @@
     package com.mandiri.oop;
 
-    public class Hero {
+    public class Hero implements Hitable {
         private String name;
         private int damage;
         private int hp;
@@ -19,17 +19,11 @@
             this.heal = heal;
         }
 
-        public void attack(Hero hero){
-            hero.hp -= this.damage;
-            System.out.println(this.name + " attacked " + hero.name);
-            System.out.println(hero);
+        public void attack(Hitable hitable){
+            hitable.receivedDamage(this);
+            System.out.println(this.name + " attacked " + hitable);
+            System.out.println(hitable);
         }
-
-        public void attack(Monster monster){
-            monster.getHit(this);
-            System.out.println(this.name + " attacked " + monster.getName());
-        }
-
 
         public int getDamage() {
             return damage;
@@ -50,6 +44,11 @@
         }
 
         @Override
+        public void receivedDamage(Hero hero) {
+            this.hp -= hero.damage;
+        }
+
+        @Override
         public String toString() {
             return "Hero{" +
                     "name='" + name + '\'' +
@@ -57,4 +56,5 @@
                     ", hp=" + hp +
                     '}';
         }
+
     }

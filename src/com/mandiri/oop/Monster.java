@@ -1,6 +1,6 @@
 package com.mandiri.oop;
 
-public class Monster {
+public class Monster implements Hitable{
     private String name;
     private int hp;
 
@@ -19,10 +19,16 @@ public class Monster {
     }
 
     @Override
+    public void receivedDamage(Hero hero) {
+        this.hp -= hero.getDamage();
+    }
+
+    @Override
     public String toString() {
         return "Monster{" +
                 "name='" + name + '\'' +
                 ", hp=" + hp +
                 '}';
     }
+
 }
