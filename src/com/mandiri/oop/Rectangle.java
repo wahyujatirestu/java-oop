@@ -1,5 +1,7 @@
 package com.mandiri.oop;
 
+import java.util.Objects;
+
 public class Rectangle extends Shape {
     protected Double length;
     protected Double width;
@@ -16,6 +18,19 @@ public class Rectangle extends Shape {
 
     public Double getRound(){
         return 2*(length + width);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Rectangle rectangle = (Rectangle) o;
+        return Objects.equals(length, rectangle.length) && Objects.equals(width, rectangle.width);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(length, width);
     }
 
     @Override

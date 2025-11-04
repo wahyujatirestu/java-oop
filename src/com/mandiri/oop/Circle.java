@@ -1,5 +1,7 @@
 package com.mandiri.oop;
 
+import java.util.Objects;
+
 public class Circle extends Shape {
 
 //    protected Double phi;
@@ -23,6 +25,19 @@ public class Circle extends Shape {
     @Override
     public Double getArea(){
         return Math.PI * Math.pow(radius, 2);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Circle circle = (Circle) o;
+        return Objects.equals(radius, circle.radius);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(radius);
     }
 
     @Override
