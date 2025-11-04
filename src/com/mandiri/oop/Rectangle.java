@@ -1,19 +1,20 @@
 package com.mandiri.oop;
 
-public class Rectangle {
+public class Rectangle extends Shape {
     protected Double length;
     protected Double width;
 
-    public Rectangle(double length, double width) {
+    public Rectangle(Double length, Double width) {
         this.length = length;
         this.width = width;
     }
 
-    public double getArea(){
+
+    public Double getArea(){
         return length*width;
     }
 
-    public double getRound(){
+    public Double getRound(){
         return 2*(length + width);
     }
 
